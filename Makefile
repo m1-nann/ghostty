@@ -10,18 +10,26 @@ dev:
 	$(ZIG) build run
 .PHONY: dev
 
+OPTIMIZE ?= ReleaseFast
+
 build:
-	$(ZIG) build
+	$(ZIG) build -Doptimize=$(OPTIMIZE)
 .PHONY: build
 
 # Install the most recent macOS build to /Applications.
 # Does NOT trigger a build — run `make build` or `make dev` first.
-APP_BUNDLE ?= $(firstword $(wildcard build/Release/Ghostty.app build/Debug/Ghostty.app))
+# Map zig optimize mode -> xcodebuild configuration name (see GhosttyXcodebuild.zig).
+ifeq ($(OPTIMIZE),Debug)
+XC_CONFIG := Debug
+else
+XC_CONFIG := ReleaseLocal
+endif
+APP_BUNDLE ?= $(firstword $(wildcard macos/build/$(XC_CONFIG)/Ghostty.app zig-out/Ghostty.app))
 INSTALL_DIR ?= /Applications
 
 install:
 	@if [ -z "$(APP_BUNDLE)" ]; then \
-		echo "error: no Ghostty.app found under build/. Run 'make build' first." >&2; \
+		echo "error: no Ghostty.app found under zig-out/ or build/. Run 'make build' first." >&2; \
 		exit 1; \
 	fi
 	@echo "Installing $(APP_BUNDLE) -> $(INSTALL_DIR)/Ghostty.app"
