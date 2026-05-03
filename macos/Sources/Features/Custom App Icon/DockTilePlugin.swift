@@ -69,8 +69,9 @@ class DockTilePlugin: NSObject, NSDockTilePlugIn {
 private extension NSDockTile {
     func setIcon(_ newIcon: NSImage?) {
         // Update the Dock tile on the main thread.
+        let icon = UncheckedSendable(newIcon)
         DispatchQueue.main.async {
-            guard let newIcon else {
+            guard let newIcon = icon.value else {
                 self.contentView = nil
                 self.display()
                 return
@@ -82,6 +83,11 @@ private extension NSDockTile {
             self.display()
         }
     }
+}
+
+private struct UncheckedSendable<T>: @unchecked Sendable {
+    let value: T
+    init(_ value: T) { self.value = value }
 }
 
 // This is required because of the DispatchQueue call above. This doesn't
