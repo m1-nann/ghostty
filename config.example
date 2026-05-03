@@ -1,0 +1,51 @@
+# Match Alacritty defaults
+# Source: opensource/alacritty/alacritty/src/config/{font,window,color}.rs
+
+# Font (Alacritty macOS default: Menlo 11.25pt)
+font-family = Menlo
+font-size = 11.25
+# Alacritty-on-macOS recommends AppleFontSmoothing=0 + no thickening.
+# Ghostty's default font-thicken is already false; force it for clarity.
+font-thicken = true
+
+# Compact spacing (Alacritty default padding is 0, no balance)
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = false
+
+# Hide ghostty tabs/proxy icon — alacritty has a plain native titlebar
+# macos-titlebar-style = native
+# macos-titlebar-proxy-icon = hidden
+
+# Cursor: alacritty default is solid block, no blink, inverted cell colors
+cursor-style = block
+cursor-style-blink = false
+cursor-color = cell-foreground
+cursor-text = cell-background
+# Stop shell-integration from forcing a bar cursor
+shell-integration-features = no-cursor
+mouse-hide-while-typing = true
+
+# Primary colors (Alacritty PrimaryColors::default)
+background = 181818
+foreground = d8d8d8
+
+# Normal palette (Alacritty NormalColors::default)
+palette = 0=#181818
+palette = 1=#ac4242
+palette = 2=#90a959
+palette = 3=#f4bf75
+palette = 4=#6a9fb5
+palette = 5=#aa759f
+palette = 6=#75b5aa
+palette = 7=#d8d8d8
+
+# Bright palette (Alacritty BrightColors::default)
+palette = 8=#6b6b6b
+palette = 9=#c55555
+palette = 10=#aac474
+palette = 11=#feca88
+palette = 12=#82b8c8
+palette = 13=#c28cb8
+palette = 14=#93d3c3
+palette = 15=#f8f8f8
