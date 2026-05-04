@@ -554,10 +554,11 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
         tabListenForFrame = window?.tabbedWindows?.count ?? 0 > 1
 
         if let windows = window?.tabbedWindows as? [TerminalWindow] {
+            let showLabel = ghostty.config.macosTabKeyEquivalentLabel
             for (tab, window) in zip(1..., windows) {
                 // We need to clear any windows beyond this because they have had
                 // a keyEquivalent set previously.
-                guard tab <= 9 else {
+                guard showLabel, tab <= 9 else {
                     window.keyEquivalent = ""
                     continue
                 }

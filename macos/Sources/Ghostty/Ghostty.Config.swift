@@ -690,6 +690,14 @@ extension Ghostty {
             return v
         }
 
+        var macosTabKeyEquivalentLabel: Bool {
+            guard let config = self.config else { return true }
+            var v = true
+            let key = "macos-tab-key-equivalent-label"
+            _ = ghostty_config_get(config, &v, key, UInt(key.lengthOfBytes(using: .utf8)))
+            return v
+        }
+
         var maximize: Bool {
             guard let config = self.config else { return true }
             var v = false

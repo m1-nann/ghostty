@@ -3377,6 +3377,14 @@ keybind: Keybinds = .{},
 /// you may want to disable it.
 @"macos-secure-input-indication": bool = true,
 
+/// If true, the keyboard shortcut for switching to a tab (e.g. `⌘1`) is
+/// shown next to the tab title in the tab bar on macOS. Set to false to
+/// hide the shortcut label without removing the underlying `goto_tab:N`
+/// keybinds.
+///
+/// The default is true.
+@"macos-tab-key-equivalent-label": bool = true,
+
 /// If true, Ghostty exposes and handles the built-in AppleScript dictionary
 /// on macOS.
 ///
