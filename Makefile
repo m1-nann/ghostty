@@ -13,7 +13,7 @@ dev:
 OPTIMIZE ?= ReleaseFast
 
 build:
-	$(ZIG) build -Doptimize=$(OPTIMIZE)
+	$(ZIG) build -Doptimize=$(OPTIMIZE) -Demit-lib-vt=true -Demit-xcframework=false
 .PHONY: build
 
 # Install the most recent macOS build to /Applications.
