@@ -27,7 +27,7 @@ endif
 APP_BUNDLE ?= $(firstword $(wildcard macos/build/$(XC_CONFIG)/Ghostty.app zig-out/Ghostty.app))
 INSTALL_DIR ?= /Applications
 
-install:
+link:
 	@if [ -z "$(APP_BUNDLE)" ]; then \
 		echo "error: no Ghostty.app found under zig-out/ or build/. Run 'make build' first." >&2; \
 		exit 1; \
