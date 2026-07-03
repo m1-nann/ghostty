@@ -465,6 +465,9 @@ extension Ghostty {
                 .onAppear {
                     isSearchFieldFocused = true
                 }
+                .onChange(of: isSearchFieldFocused) { focused in
+                    surfaceView.overlayTextFieldFocused = focused
+                }
                 .onReceive(NotificationCenter.default.publisher(for: .ghosttySearchFocus)) { notification in
                     guard notification.object as? SurfaceView === surfaceView else { return }
                     DispatchQueue.main.async {
