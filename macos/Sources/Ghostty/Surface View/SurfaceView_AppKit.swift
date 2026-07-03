@@ -353,11 +353,6 @@ extension Ghostty {
             // single surface handlers.
             self.eventMonitor = NSEvent.addLocalMonitorForEvents(
                 matching: [
-                    // We need keyDown to intercept standard edit commands (⌘V, ⌘C, etc.)
-                    // when an overlay text field (e.g. search) has focus, because SwiftUI's
-                    // hosting view consumes the event before our performKeyEquivalent runs.
-                    .keyDown,
-
                     // We need keyUp because command+key events don't trigger keyUp.
                     .keyUp,
 
@@ -626,9 +621,6 @@ extension Ghostty {
 
         private func localEventHandler(_ event: NSEvent) -> NSEvent? {
             return switch event.type {
-            case .keyDown:
-                localEventKeyDown(event)
-
             case .keyUp:
                 localEventKeyUp(event)
 
@@ -638,27 +630,6 @@ extension Ghostty {
             default:
                 event
             }
-        }
-
-        private func localEventKeyDown(_ event: NSEvent) -> NSEvent? {
-            guard overlayTextFieldFocused,
-                  event.modifierFlags.contains(.command),
-                  let chars = event.charactersIgnoringModifiers else { return event }
-
-            let action: Selector? = switch chars {
-            case "v": #selector(NSText.paste(_:))
-            case "c": #selector(NSText.copy(_:))
-            case "x": #selector(NSText.cut(_:))
-            case "a": #selector(NSText.selectAll(_:))
-            default: nil
-            }
-
-            if let action {
-                NSApp.sendAction(action, to: nil, from: nil)
-                return nil
-            }
-
-            return event
         }
 
         private func localEventLeftMouseDown(_ event: NSEvent) -> NSEvent? {

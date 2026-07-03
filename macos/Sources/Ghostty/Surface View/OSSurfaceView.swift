@@ -38,10 +38,6 @@ extension Ghostty {
         // The current search state. When non-nil, the search overlay should be shown.
         @Published var searchState: SearchState?
 
-        // True when a non-terminal overlay text field (e.g. search) has focus.
-        // Set by SwiftUI overlays to bridge @FocusState to AppKit.
-        var overlayTextFieldFocused: Bool = false
-
         // The time this surface last became focused. This is a ContinuousClock.Instant
         // on supported platforms.
         @Published var focusInstant: ContinuousClock.Instant?
